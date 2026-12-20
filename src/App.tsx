@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AudioProvider, useAudio } from './components/audio/AudioContext';
 import { AudioController } from './components/audio/AudioController';
 import { ChapterNav } from './components/navigation/ChapterNav';
+import { DocumentaryInterlude } from './components/common/DocumentaryInterlude';
 import { CHAPTERS } from './data/timeline';
 import type { ChapterId } from './types';
 import { useReducedMotion } from './hooks/useReducedMotion';
@@ -97,11 +98,21 @@ const TimeCapsuleExperience: React.FC = () => {
       <main>
         <IntroSection onEnterExperience={() => scrollToChapter('world')} />
         <WorldSection onNavigateChapter={scrollToChapter} />
+
+        <DocumentaryInterlude statement="Some lessons happen outside classrooms." />
         <TimelineSection />
+
         <PeopleSection />
+
+        <DocumentaryInterlude statement="Every project leaves something behind." />
         <DeveloperSection />
+
+        <DocumentaryInterlude statement="Some journeys begin in classrooms. Some opportunities arrive when you least expect them." />
         <EducationCareerSection />
+
+        <DocumentaryInterlude statement="Every experience becomes part of who we are." />
         <TimeCapsuleSection />
+
         <FinalSection
           onReplay={() => scrollToChapter('intro')}
           onExploreProjects={() => scrollToChapter('developer')}

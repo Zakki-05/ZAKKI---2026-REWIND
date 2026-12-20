@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
+import morningWindowImg from '../../assets/images/morning-window.jpg';
 import zakkiPortrait from '../../assets/images/zakki-portrait.png';
 import { SafeCanvas } from '../../components/three/SafeCanvas';
 import { useAudio } from '../../components/audio/AudioContext';
@@ -26,9 +27,9 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onEnterExperience })
       setStep(3);
       return;
     }
-    const t1 = setTimeout(() => setStep(1), 500);
-    const t2 = setTimeout(() => setStep(2), 1800);
-    const t3 = setTimeout(() => setStep(3), 3100);
+    const t1 = setTimeout(() => setStep(1), 650);
+    const t2 = setTimeout(() => setStep(2), 1850);
+    const t3 = setTimeout(() => setStep(3), 3050);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -47,38 +48,42 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onEnterExperience })
       data-chapter="intro"
       className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#0B0B0B] px-6 py-20"
     >
+      {/* Gradual soft morning sunlight */}
+      <motion.img
+        src={morningWindowImg}
+        alt="Soft morning sunlight entering a quiet room"
+        initial={reducedMotion ? false : { opacity: 0, scale: 1.02 }}
+        animate={step >= 1 ? { opacity: 0.34, scale: 1.08 } : undefined}
+        transition={{ duration: 8, ease: 'easeOut' }}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      />
+
       <SafeCanvas cameraPosition={[0, 0, 6.5]} fov={42}>
         <Suspense fallback={null}>
           <OpeningScene />
         </Suspense>
       </SafeCanvas>
 
-      {/* Warm atmospheric rim vignette */}
       <div className="pointer-events-none absolute inset-0 warm-vignette" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        {/* Narrative Opening */}
         <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
           <motion.p
             initial={reducedMotion ? false : { opacity: 0, y: 14 }}
             animate={step >= 1 ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 1.2, ease: 'easeOut' }}
-            className="font-editorial italic text-xl sm:text-2xl text-[#C6A77B]"
+            transition={{ duration: 1.3, ease: 'easeOut' }}
+            className="font-editorial italic text-xl sm:text-2xl md:text-3xl text-[#C6A77B]"
           >
-            “Every year leaves something behind.”
+            “A quiet room holding a year of memories.”
           </motion.p>
 
           <motion.p
-            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={step >= 2 ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 1.2, ease: 'easeOut' }}
-            className="text-base sm:text-lg leading-relaxed text-[#A7A29A] max-w-xl mx-auto lg:mx-0"
+            className="text-sm sm:text-base tracking-[0.06em] text-[#A7A29A] max-w-xl mx-auto lg:mx-0"
           >
-            Some moments become memories.
-            <br />
-            Some experiences change us.
-            <br />
-            Some chapters prepare us for what comes next.
+            Every moment has a story. Every year leaves a memory.
           </motion.p>
 
           <motion.div
@@ -87,7 +92,7 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onEnterExperience })
             transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
             className="pt-4"
           >
-            <p className="text-xs uppercase tracking-[0.35em] text-[#A7A29A]">ZAKKI</p>
+            <p className="text-xs uppercase tracking-[0.38em] text-[#A7A29A]">ZAKKI</p>
             <h1 className="mt-2 font-editorial text-4xl sm:text-6xl font-normal tracking-tight text-[#F5F1EA]">
               2026 — A YEAR TO REMEMBER
             </h1>
@@ -97,13 +102,13 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onEnterExperience })
               onClick={handleEnter}
               className="group mt-9 inline-flex items-center gap-3 rounded-full border border-[#C6A77B]/55 bg-[#151515]/80 px-8 py-3.5 text-xs uppercase tracking-[0.26em] text-[#F5F1EA] hover:border-[#C6A77B] hover:bg-[#C6A77B]/15 transition-all duration-500 cursor-pointer"
             >
-              <span>Enter Experience</span>
+              <span>ENTER MY WORLD</span>
               <ArrowDown className="h-3.5 w-3.5 text-[#C6A77B] group-hover:translate-y-0.5 transition-transform" />
             </button>
           </motion.div>
         </div>
 
-        {/* Gradual Portrait Reveal in Natural Lighting */}
+        {/* Gradual Portrait Reveal in Natural Warm Lighting */}
         <div className="lg:col-span-5 flex justify-center">
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, scale: 0.97 }}

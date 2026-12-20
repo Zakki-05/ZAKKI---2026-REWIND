@@ -98,6 +98,6 @@ export const TIME_CAPSULE_MEMORIES: TimeCapsuleMemory[] = [
       'A year defined not by perfection, but by showing up, leading teams, writing code, and stepping into new chapters.',
     image: zakkiPortrait,
     imageNote: 'Actual portrait of Zakki',
-    category: 'Personal Milestones',
+    category: 'Milestones',
   },
 ];

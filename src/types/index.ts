@@ -50,7 +50,7 @@ export type MemoryCategory =
   | 'College Events'
   | 'Career'
   | 'Projects'
-  | 'Personal Milestones';
+  | 'Milestones';
 
 export interface TimeCapsuleMemory {
   id: string;

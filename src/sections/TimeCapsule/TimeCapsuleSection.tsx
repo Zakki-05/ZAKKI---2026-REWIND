@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import zakkiPortrait from '../../assets/images/zakki-portrait.png';
 import { TIME_CAPSULE_MEMORIES } from '../../data/memories';
-import type { MemoryCategory, TimeCapsuleMemory } from '../../types';
+import type { MemoryCategory } from '../../types';
 import { ChapterBadge } from '../../components/common/ChapterBadge';
 import { RevealText } from '../../components/animations/RevealText';
 import { useAudio } from '../../components/audio/AudioContext';
@@ -14,18 +14,26 @@ const CATEGORIES: MemoryCategory[] = [
   'College Events',
   'Career',
   'Projects',
-  'Personal Milestones',
+  'Milestones',
 ];
 
 export const TimeCapsuleSection: React.FC = () => {
   const [filter, setFilter] = useState<MemoryCategory>('All Memories');
-  const [activeMemory, setActiveMemory] = useState<TimeCapsuleMemory | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const { playClick } = useAudio();
 
   const filtered =
     filter === 'All Memories'
       ? TIME_CAPSULE_MEMORIES
       : TIME_CAPSULE_MEMORIES.filter((m) => m.category === filter);
+
+  const activeMemory = activeIndex !== null ? filtered[activeIndex] ?? null : null;
+
+  const stepMemory = (dir: -1 | 1) => {
+    if (activeIndex === null || filtered.length === 0) return;
+    playClick();
+    setActiveIndex((activeIndex + dir + filtered.length) % filtered.length);
+  };
 
   return (
     <section
@@ -37,16 +45,15 @@ export const TimeCapsuleSection: React.FC = () => {
         <RevealText>
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div>
-              <ChapterBadge chapter="Scene 07" title="The Digital Time Capsule" />
+              <ChapterBadge chapter="Scene 07" title="Interactive 2026 Time Capsule" />
               <h2 className="mt-5 font-editorial text-3xl sm:text-5xl font-normal text-[#F5F1EA]">
                 Archive of 2026.
               </h2>
               <p className="mt-2.5 text-sm sm:text-base text-[#A7A29A]">
-                Filter by chapter or open any memory card to inspect its story.
+                Explore confirmed milestones across education, college events, career, and projects.
               </p>
             </div>
 
-            {/* Time Capsule Cover Badge with Zakki's Portrait */}
             <div className="flex items-center gap-3.5 rounded-full border border-[#F5F1EA]/12 bg-[#151515] pr-5 pl-2 py-2">
               <img
                 src={zakkiPortrait}
@@ -74,6 +81,7 @@ export const TimeCapsuleSection: React.FC = () => {
                 onClick={() => {
                   playClick();
                   setFilter(cat);
+                  setActiveIndex(null);
                 }}
                 className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer border ${
                   active
@@ -89,13 +97,13 @@ export const TimeCapsuleSection: React.FC = () => {
 
         {/* Memory Cards Grid */}
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((mem) => (
+          {filtered.map((mem, idx) => (
             <button
               key={mem.id}
               type="button"
               onClick={() => {
                 playClick();
-                setActiveMemory(mem);
+                setActiveIndex(idx);
               }}
               className="group text-left editorial-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
             >
@@ -129,14 +137,14 @@ export const TimeCapsuleSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Memory Modal */}
+      {/* Memory Gallery Modal with Prev/Next */}
       <AnimatePresence>
         {activeMemory && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setActiveMemory(null)}
+            onClick={() => setActiveIndex(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6"
           >
             <motion.div
@@ -148,7 +156,7 @@ export const TimeCapsuleSection: React.FC = () => {
             >
               <button
                 type="button"
-                onClick={() => setActiveMemory(null)}
+                onClick={() => setActiveIndex(null)}
                 aria-label="Close memory"
                 className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#0B0B0B]/80 text-[#F5F1EA] hover:text-[#C6A77B] cursor-pointer"
               >
@@ -176,17 +184,38 @@ export const TimeCapsuleSection: React.FC = () => {
                 </p>
                 <p className="text-[11px] italic text-[#A7A29A]/70">{activeMemory.imageNote}</p>
 
-                {activeMemory.externalUrl && (
-                  <a
-                    href={activeMemory.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#C6A77B]/50 px-5 py-2 text-xs uppercase tracking-[0.2em] text-[#F5F1EA] hover:bg-[#C6A77B]/15 transition-colors"
-                  >
-                    <span>Open External Link</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#C6A77B]" />
-                  </a>
-                )}
+                <div className="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-[#F5F1EA]/10">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => stepMemory(-1)}
+                      aria-label="Previous memory"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F1EA]/15 text-[#F5F1EA] hover:border-[#C6A77B] cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => stepMemory(1)}
+                      aria-label="Next memory"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F1EA]/15 text-[#F5F1EA] hover:border-[#C6A77B] cursor-pointer"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  {activeMemory.externalUrl && (
+                    <a
+                      href={activeMemory.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#C6A77B]/50 px-5 py-2 text-xs uppercase tracking-[0.2em] text-[#F5F1EA] hover:bg-[#C6A77B]/15 transition-colors"
+                    >
+                      <span>Open External Link</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#C6A77B]" />
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>
