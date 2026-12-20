@@ -1,7 +1,7 @@
 import type { ProjectCaseStudy } from '../types';
 
 export const PROFILE_LINKS = {
-  portfolio: 'https://dev-zakki.vercel.app/',
+  portfolio: 'https://zakkiverse05.vercel.app/',
   github: 'https://github.com/Zakki-05',
 };
 
@@ -61,7 +61,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     overview:
       'My primary developer portfolio showcasing ongoing work, technical stack, and public repositories.',
     stack: ['React', 'TypeScript', 'Tailwind CSS'],
-    liveUrl: 'https://dev-zakki.vercel.app/',
+    liveUrl: 'https://zakkiverse05.vercel.app/',
     githubUrl: 'https://github.com/Zakki-05',
   },
 ];
