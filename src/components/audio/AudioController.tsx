@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Pause, Play, SkipForward, Upload, Volume2, VolumeX } from 'lucide-react';
+import { CloudRain, Pause, Play, SkipForward, Upload, Volume2, VolumeX } from 'lucide-react';
 import { useAudio } from './AudioContext';
 
 export const AudioController: React.FC = () => {
@@ -10,8 +10,10 @@ export const AudioController: React.FC = () => {
     volume,
     activeTrack,
     customTrackName,
+    rainEnabled,
     togglePlay,
     toggleMute,
+    toggleRain,
     setVolume,
     cycleTrack,
     loadCustomTrack,
@@ -45,6 +47,20 @@ export const AudioController: React.FC = () => {
         </span>
         <span className="text-xs font-medium text-[#F5F1EA] truncate">{trackLabel}</span>
       </div>
+
+      <button
+        type="button"
+        onClick={toggleRain}
+        title={rainEnabled ? 'Turn off rain ambience' : 'Add soft rain ambience'}
+        className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors cursor-pointer ${
+          rainEnabled
+            ? 'bg-[#C6A77B]/20 text-[#C6A77B]'
+            : 'text-[#A7A29A] hover:text-[#F5F1EA]'
+        }`}
+        aria-label={rainEnabled ? 'Turn off rain ambience' : 'Turn on rain ambience'}
+      >
+        <CloudRain className="h-3.5 w-3.5" />
+      </button>
 
       <button
         type="button"

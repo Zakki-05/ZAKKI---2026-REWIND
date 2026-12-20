@@ -6,17 +6,23 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AudioProvider, useAudio } from './components/audio/AudioContext';
 import { AudioController } from './components/audio/AudioController';
 import { ChapterNav } from './components/navigation/ChapterNav';
+import { LoadingScreen } from './components/common/LoadingScreen';
+import { ScrollProgress } from './components/common/ScrollProgress';
+import { BackToTop } from './components/common/BackToTop';
 import { DocumentaryInterlude } from './components/common/DocumentaryInterlude';
 import { CHAPTERS } from './data/timeline';
 import type { ChapterId } from './types';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
 import { IntroSection } from './sections/Intro/IntroSection';
+import { BeginningSection } from './sections/Beginning/BeginningSection';
 import { WorldSection } from './sections/World/WorldSection';
-import { TimelineSection } from './sections/Timeline/TimelineSection';
-import { PeopleSection } from './sections/People/PeopleSection';
+import { EducationSection } from './sections/Education/EducationSection';
+import { ProfessionalSection } from './sections/Professional/ProfessionalSection';
 import { DeveloperSection } from './sections/DeveloperJourney/DeveloperSection';
-import { EducationCareerSection } from './sections/EducationCareer/EducationCareerSection';
+import { QuietMomentsSection } from './sections/QuietMoments/QuietMomentsSection';
+import { PeopleSection } from './sections/People/PeopleSection';
+import { TimelineSection } from './sections/Timeline/TimelineSection';
 import { TimeCapsuleSection } from './sections/TimeCapsule/TimeCapsuleSection';
 import { FinalSection } from './sections/FinalChapter/FinalSection';
 
@@ -32,7 +38,7 @@ const TimeCapsuleExperience: React.FC = () => {
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.35,
+      duration: 1.3,
       smoothWheel: true,
       touchMultiplier: 1.4,
     });
@@ -72,7 +78,7 @@ const TimeCapsuleExperience: React.FC = () => {
           }
         });
       },
-      { threshold: 0.38 }
+      { threshold: 0.35 }
     );
 
     sections.forEach((s) => observer.observe(s));
@@ -83,39 +89,48 @@ const TimeCapsuleExperience: React.FC = () => {
     const target = document.getElementById(id);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { duration: 1.4 });
+      lenisRef.current.scrollTo(target, { duration: 1.35 });
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
     }
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#0B0B0B] text-[#F5F1EA]">
+    <div className="relative min-h-screen bg-[#080808] text-[#F5F1EA]">
+      <LoadingScreen />
+      <ScrollProgress />
       <div className="film-grain" aria-hidden="true" />
       <ChapterNav activeChapter={activeChapter} onSelectChapter={scrollToChapter} />
+      <BackToTop onClick={() => scrollToChapter('intro')} />
       <AudioController />
 
       <main>
-        <IntroSection onEnterExperience={() => scrollToChapter('world')} />
+        <IntroSection onEnterExperience={() => scrollToChapter('beginning')} />
+        <BeginningSection />
         <WorldSection onNavigateChapter={scrollToChapter} />
 
-        <DocumentaryInterlude statement="Some lessons happen outside classrooms." />
-        <TimelineSection />
+        <DocumentaryInterlude statement="Some journeys begin in classrooms." />
+        <EducationSection />
 
-        <PeopleSection />
+        <DocumentaryInterlude statement="Some opportunities arrive when you least expect them." />
+        <ProfessionalSection />
 
         <DocumentaryInterlude statement="Every project leaves something behind." />
         <DeveloperSection />
 
-        <DocumentaryInterlude statement="Some journeys begin in classrooms. Some opportunities arrive when you least expect them." />
-        <EducationCareerSection />
+        <QuietMomentsSection />
+
+        <DocumentaryInterlude statement="Some lessons happen outside classrooms." />
+        <PeopleSection />
+
+        <TimelineSection />
 
         <DocumentaryInterlude statement="Every experience becomes part of who we are." />
         <TimeCapsuleSection />
 
         <FinalSection
           onReplay={() => scrollToChapter('intro')}
-          onExploreProjects={() => scrollToChapter('developer')}
+          onExploreProjects={() => scrollToChapter('builder')}
         />
       </main>
     </div>

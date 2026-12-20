@@ -26,7 +26,7 @@ export const ChapterNav: React.FC<ChapterNavProps> = ({ activeChapter, onSelectC
               playClick();
               onSelectChapter(ch.id);
             }}
-            className="group flex items-center gap-3 text-left cursor-pointer focus:outline-none"
+            className="group flex items-center gap-3 text-left cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A77B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
             aria-label={`Jump to Chapter ${ch.number}: ${ch.label}`}
           >
             <span

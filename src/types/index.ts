@@ -1,11 +1,13 @@
 export type ChapterId =
   | 'intro'
+  | 'beginning'
   | 'world'
+  | 'education'
+  | 'professional'
+  | 'builder'
+  | 'quiet-moments'
+  | 'people-memories'
   | 'timeline'
-  | 'people'
-  | 'developer'
-  | 'education-career'
-  | 'capsule'
   | 'final';
 
 export interface ChapterMeta {
@@ -13,6 +15,14 @@ export interface ChapterMeta {
   number: string;
   label: string;
   musicTrack: 'main' | 'piano';
+}
+
+export interface MonthMemory {
+  month: string;
+  short: string;
+  title: string;
+  detail: string;
+  hasEvent: boolean;
 }
 
 export interface TimelineEntry {

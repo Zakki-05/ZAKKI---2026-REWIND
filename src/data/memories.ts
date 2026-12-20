@@ -1,7 +1,8 @@
 import type { TimeCapsuleMemory } from '../types';
 import zakkiPortrait from '../assets/images/zakki-portrait.png';
-import eventStageImg from '../assets/images/event-stage.jpg';
-import eventDecorImg from '../assets/images/event-decor.jpg';
+import eventIcBuzzImg from '../assets/images/event-icbuzz-26.jpg';
+import eventIgniteImg from '../assets/images/event-ignite-2k26.jpg';
+import eventDreamItImg from '../assets/images/event-dream-it-26.jpg';
 import zakkiDeveloperImg from '../assets/images/zakki-developer.jpg';
 import officeDeskImg from '../assets/images/office-desk.jpg';
 import campusSunsetImg from '../assets/images/campus-sunset.jpg';
@@ -14,8 +15,8 @@ export const TIME_CAPSULE_MEMORIES: TimeCapsuleMemory[] = [
     title: 'ICBUZZ 26 — Organizer',
     description:
       'Two days of organizing, coordinating teams, and keeping campus stage operations moving forward.',
-    image: eventStageImg,
-    imageNote: 'Illustrative documentary scene (actual event photos unavailable)',
+    image: eventIcBuzzImg,
+    imageNote: 'Actual event photograph — ICBUZZ 26, January 2026',
     category: 'College Events',
   },
   {
@@ -24,8 +25,8 @@ export const TIME_CAPSULE_MEMORIES: TimeCapsuleMemory[] = [
     title: 'IGNITE 2K26 — Organizer',
     description:
       'Stepping up again as an organizer for IGNITE 2K26, balancing responsibility and teamwork.',
-    image: eventStageImg,
-    imageNote: 'Illustrative documentary scene (actual event photos unavailable)',
+    image: eventIgniteImg,
+    imageNote: 'Actual event photograph — IGNITE 2K26, January 2026',
     category: 'College Events',
   },
   {
@@ -34,8 +35,8 @@ export const TIME_CAPSULE_MEMORIES: TimeCapsuleMemory[] = [
     title: 'DREAM IT 26 — Decoration Team Head',
     description:
       'Leading the decoration team to shape the visual atmosphere and stage details of DREAM IT 26.',
-    image: eventDecorImg,
-    imageNote: 'Illustrative documentary scene (actual event photos unavailable)',
+    image: eventDreamItImg,
+    imageNote: 'Actual event photograph — DREAM IT 26, January 2026',
     category: 'College Events',
   },
   {

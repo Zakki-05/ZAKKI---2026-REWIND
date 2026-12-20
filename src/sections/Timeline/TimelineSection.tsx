@@ -1,95 +1,66 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
-import { TIMELINE_2026 } from '../../data/timeline';
+import { MONTHS_2026 } from '../../data/timeline';
 import { ChapterBadge } from '../../components/common/ChapterBadge';
 import { RevealText } from '../../components/animations/RevealText';
 import { useAudio } from '../../components/audio/AudioContext';
 
 export const TimelineSection: React.FC = () => {
-  const [expandedId, setExpandedId] = useState<string>(TIMELINE_2026[0].id);
+  const [selectedIdx, setSelectedIdx] = useState(0);
   const { playClick } = useAudio();
+  const active = MONTHS_2026[selectedIdx];
 
   return (
     <section
       id="timeline"
       data-chapter="timeline"
-      className="relative min-h-screen w-full bg-[#0B0B0B] px-6 py-28 flex items-center"
+      className="relative w-full bg-[#080808] px-6 py-20"
     >
-      <div className="mx-auto w-full max-w-4xl">
+      <div className="mx-auto w-full max-w-6xl">
         <RevealText>
-          <ChapterBadge chapter="Scene 03" title="My 2026 Timeline" />
-          <h2 className="mt-5 font-editorial text-3xl sm:text-5xl font-normal text-[#F5F1EA]">
-            Chronology of a turning-point year.
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#A7A29A]">
-            Every confirmed milestone from January 2026 through October 2026—select any entry to expand its memory.
-          </p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <ChapterBadge chapter="2026 Archive" title="January → December 2026" />
+              <h2 className="mt-3 font-editorial text-2xl sm:text-4xl font-normal text-[#F5F1EA]">
+                The Year at a Glance
+              </h2>
+            </div>
+            <p className="text-xs text-[#A7A29A]">Confirmed milestones across 2026.</p>
+          </div>
         </RevealText>
 
-        <div className="mt-12 relative border-l border-[#F5F1EA]/12 pl-6 sm:pl-10 space-y-5">
-          {TIMELINE_2026.map((entry, idx) => {
-            const isOpen = expandedId === entry.id;
+        <div className="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          {MONTHS_2026.map((item, idx) => {
+            const isSelected = idx === selectedIdx;
             return (
-              <RevealText key={entry.id} delay={idx * 0.05}>
-                <div className="relative">
-                  <span
-                    className={`absolute -left-[29px] sm:-left-[45px] top-6 h-2.5 w-2.5 rounded-full border transition-colors ${
-                      isOpen
-                        ? 'bg-[#C6A77B] border-[#C6A77B]'
-                        : 'bg-[#0B0B0B] border-[#A7A29A]/60'
-                    }`}
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playClick();
-                      setExpandedId(isOpen ? '' : entry.id);
-                    }}
-                    className={`w-full text-left rounded-2xl p-6 transition-all cursor-pointer border ${
-                      isOpen
-                        ? 'bg-[#151515] border-[#C6A77B]/50'
-                        : 'bg-[#151515]/45 border-[#F5F1EA]/8 hover:border-[#F5F1EA]/25'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <span className="text-[11px] uppercase tracking-[0.22em] text-[#C6A77B]">
-                          {entry.date} · {entry.category}
-                        </span>
-                        <h3 className="mt-1.5 font-editorial text-xl sm:text-2xl text-[#F5F1EA]">
-                          {entry.title}
-                        </h3>
-                        <p className="mt-1 text-sm text-[#A7A29A]">{entry.subtitle}</p>
-                      </div>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#A7A29A] transition-transform duration-300 mt-1 ${
-                          isOpen ? 'rotate-180 text-[#C6A77B]' : ''
-                        }`}
-                      />
-                    </div>
-
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                          className="overflow-hidden"
-                        >
-                          <p className="mt-4 pt-4 border-t border-[#F5F1EA]/10 text-sm leading-relaxed text-[#F5F1EA]/85">
-                            {entry.details}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </button>
-                </div>
-              </RevealText>
+              <button
+                key={item.month}
+                type="button"
+                onClick={() => {
+                  playClick();
+                  setSelectedIdx(idx);
+                }}
+                className={`text-left rounded-xl p-3.5 transition-all cursor-pointer border ${
+                  isSelected
+                    ? 'bg-[#141414] border-[#B91C1C]/70'
+                    : 'bg-[#141414]/45 border-[#F5F1EA]/8 hover:border-[#F5F1EA]/25'
+                }`}
+              >
+                <span className="block text-[10px] uppercase tracking-[0.18em] text-[#C6A77B]">
+                  {item.short}
+                </span>
+                <span className="mt-1 block font-editorial text-sm text-[#F5F1EA] truncate">
+                  {item.title}
+                </span>
+              </button>
             );
           })}
+        </div>
+
+        <div className="mt-4 rounded-xl bg-[#141414] border border-[#F5F1EA]/10 px-5 py-4">
+          <span className="text-[11px] uppercase tracking-[0.2em] text-[#C6A77B]">
+            {active.month} · {active.title}
+          </span>
+          <p className="mt-1 text-sm text-[#A7A29A]">{active.detail}</p>
         </div>
       </div>
     </section>

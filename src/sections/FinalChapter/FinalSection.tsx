@@ -28,11 +28,11 @@ export const FinalSection: React.FC<FinalSectionProps> = ({
     <section
       id="final"
       data-chapter="final"
-      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#0B0B0B] px-6 py-28"
+      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#080808] px-6 py-28"
     >
       <img
         src={sunsetHorizonImg}
-        alt="Warm golden sunset horizon"
+        alt="Warm sunset horizon"
         loading="lazy"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
       />
@@ -44,7 +44,7 @@ export const FinalSection: React.FC<FinalSectionProps> = ({
       </SafeCanvas>
 
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0B0B]/85 via-[#0B0B0B]/60 to-[#0B0B0B]/95"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#080808]/85 via-[#080808]/60 to-[#080808]/95"
         aria-hidden="true"
       />
 
@@ -60,32 +60,26 @@ export const FinalSection: React.FC<FinalSectionProps> = ({
         </RevealText>
 
         <RevealText delay={0.12}>
-          <div className="space-y-5 font-editorial text-xl sm:text-2xl md:text-[26px] leading-relaxed text-[#F5F1EA]">
-            <p className="italic text-[#C6A77B]">“2026 wasn&apos;t just another year.”</p>
-            <p className="text-[#F5F1EA]/90">
-              It was a collection of experiences, responsibilities, challenges, lessons and new beginnings.
-            </p>
-            <p className="text-[#A7A29A] text-lg sm:text-xl">
-              Some chapters ended.
+          <div className="space-y-4 font-editorial text-2xl sm:text-3xl md:text-4xl leading-relaxed text-[#F5F1EA]">
+            <p className="italic text-[#C6A77B]">
+              “2026 WASN&apos;T PERFECT.
               <br />
-              Some new chapters started.
-              <br />
-              And the journey continues.
+              BUT IT WAS MINE.”
             </p>
           </div>
         </RevealText>
 
-        <RevealText delay={0.24}>
-          <div className="pt-4 space-y-2">
-            <p className="text-xs uppercase tracking-[0.32em] text-[#C6A77B]">THANK YOU, 2026.</p>
-            <h2 className="font-editorial text-4xl sm:text-6xl font-normal tracking-[0.05em] text-[#F5F1EA]">
-              HELLO, 2027.
+        <RevealText delay={0.22}>
+          <div className="pt-4 space-y-3">
+            <p className="text-xs uppercase tracking-[0.34em] text-[#C6A77B]">THANK YOU, 2026.</p>
+            <h2 className="font-editorial text-4xl sm:text-6xl font-normal tracking-[0.04em] text-[#F5F1EA]">
+              2027 — THE NEXT CHAPTER.
             </h2>
             <p className="pt-2 text-xs uppercase tracking-[0.36em] text-[#A7A29A]">ZAKKI</p>
           </div>
         </RevealText>
 
-        <RevealText delay={0.32}>
+        <RevealText delay={0.3}>
           <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
@@ -93,7 +87,7 @@ export const FinalSection: React.FC<FinalSectionProps> = ({
                 playTransition();
                 onReplay();
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#C6A77B]/55 bg-[#151515]/80 px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#F5F1EA] hover:border-[#C6A77B] hover:bg-[#C6A77B]/15 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#B91C1C]/70 bg-[#B91C1C]/15 px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#F5F1EA] hover:bg-[#B91C1C]/30 transition-all cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5 text-[#C6A77B]" />
               <span>Replay Experience</span>
@@ -105,7 +99,7 @@ export const FinalSection: React.FC<FinalSectionProps> = ({
                 playClick();
                 onExploreProjects();
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#F5F1EA]/15 bg-[#151515]/80 px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#F5F1EA] hover:border-[#F5F1EA]/40 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#F5F1EA]/15 bg-[#141414]/80 px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#F5F1EA] hover:border-[#F5F1EA]/40 transition-all cursor-pointer"
             >
               <span>Explore Projects</span>
             </button>
@@ -115,7 +109,7 @@ export const FinalSection: React.FC<FinalSectionProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={playClick}
-              className="inline-flex items-center gap-2 rounded-full border border-[#F5F1EA]/15 bg-[#151515]/80 px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#A7A29A] hover:text-[#F5F1EA] transition-all"
+              className="inline-flex items-center gap-2 rounded-full border border-[#F5F1EA]/15 bg-[#141414]/80 px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#A7A29A] hover:text-[#F5F1EA] transition-all"
             >
               <span>Visit LinkedIn</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

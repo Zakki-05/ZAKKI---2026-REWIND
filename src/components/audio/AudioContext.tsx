@@ -10,6 +10,8 @@ import { Howl, Howler } from 'howler';
 
 import mainSoundtrackUrl from '../../assets/audio/main-soundtrack.mp3';
 import ambientPianoUrl from '../../assets/audio/ambient-piano.wav';
+import ambientRainUrl from '../../assets/audio/ambient-rain.wav';
+import ambientRoomUrl from '../../assets/audio/ambient-room.wav';
 import sfxClickUrl from '../../assets/audio/sfx-click.wav';
 import sfxTransitionUrl from '../../assets/audio/sfx-transition.wav';
 import sfxTypingUrl from '../../assets/audio/sfx-typing.wav';
@@ -28,9 +30,11 @@ interface AudioContextValue {
   volume: number;
   activeTrack: TrackKey | 'custom';
   customTrackName: string | null;
+  rainEnabled: boolean;
   startJourneyAudio: () => void;
   togglePlay: () => void;
   toggleMute: () => void;
+  toggleRain: () => void;
   setVolume: (v: number) => void;
   switchTrack: (track: TrackKey) => void;
   cycleTrack: () => void;
@@ -68,8 +72,10 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [volume, setVolumeState] = useState(initial.volume);
   const [activeTrack, setActiveTrack] = useState<TrackKey | 'custom'>('main');
   const [customTrackName, setCustomTrackName] = useState<string | null>(null);
+  const [rainEnabled, setRainEnabled] = useState(false);
 
   const tracksRef = useRef<Record<TrackKey, Howl> | null>(null);
+  const ambienceRef = useRef<{ rain: Howl; room: Howl } | null>(null);
   const customHowlRef = useRef<Howl | null>(null);
   const customUrlRef = useRef<string | null>(null);
   const sfxRef = useRef<{ click: Howl; transition: Howl; typing: Howl } | null>(null);
@@ -91,12 +97,19 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       typing: new Howl({ src: [sfxTypingUrl], volume: 0.28, preload: true }),
     };
 
+    const ambience = {
+      rain: new Howl({ src: [ambientRainUrl], loop: true, volume: 0, preload: true }),
+      room: new Howl({ src: [ambientRoomUrl], loop: true, volume: 0, preload: true }),
+    };
+
     tracksRef.current = tracks;
     sfxRef.current = sfx;
+    ambienceRef.current = ambience;
 
     return () => {
       Object.values(tracks).forEach((h) => h.unload());
       Object.values(sfx).forEach((h) => h.unload());
+      Object.values(ambience).forEach((h) => h.unload());
       customHowlRef.current?.unload();
       if (customUrlRef.current) URL.revokeObjectURL(customUrlRef.current);
     };
@@ -127,6 +140,11 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       current.volume(0);
       current.play();
       current.fade(0, 0.72, 1600);
+    }
+    if (ambienceRef.current && !ambienceRef.current.room.playing()) {
+      ambienceRef.current.room.volume(0);
+      ambienceRef.current.room.play();
+      ambienceRef.current.room.fade(0, 0.22, 1800);
     }
     setIsPlaying(true);
     isPlayingRef.current = true;
@@ -159,6 +177,26 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const toggleMute = useCallback(() => {
     setIsMuted((prev) => !prev);
   }, []);
+
+  const toggleRain = useCallback(() => {
+    const rain = ambienceRef.current?.rain;
+    if (!rain) return;
+    setRainEnabled((prev) => {
+      const next = !prev;
+      if (next) {
+        if (!hasStarted) setHasStarted(true);
+        if (!rain.playing()) rain.play();
+        rain.fade(0, 0.32, 800);
+      } else {
+        rain.fade(rain.volume(), 0, 600);
+        setTimeout(() => {
+          rain.pause();
+        }, 620);
+      }
+      return next;
+    });
+    sfxRef.current?.click.play();
+  }, [hasStarted]);
 
   const setVolume = useCallback(
     (v: number) => {
@@ -275,9 +313,11 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         volume,
         activeTrack,
         customTrackName,
+        rainEnabled,
         startJourneyAudio,
         togglePlay,
         toggleMute,
+        toggleRain,
         setVolume,
         switchTrack,
         cycleTrack,
