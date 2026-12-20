@@ -10,19 +10,19 @@ import { CHAPTERS } from './data/timeline';
 import type { ChapterId } from './types';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
-import { OpeningSection } from './sections/Opening/OpeningSection';
-import { BeginningSection } from './sections/Beginning/BeginningSection';
-import { LeadershipSection } from './sections/Leadership/LeadershipSection';
-import { DeveloperJourneySection } from './sections/DeveloperJourney/DeveloperJourneySection';
-import { AchievementsSection } from './sections/Achievements/AchievementsSection';
-import { ProfessionalChapterSection } from './sections/ProfessionalChapter/ProfessionalChapterSection';
-import { EducationSection } from './sections/Education/EducationSection';
-import { FinalLetterSection } from './sections/FinalLetter/FinalLetterSection';
+import { IntroSection } from './sections/Intro/IntroSection';
+import { WorldSection } from './sections/World/WorldSection';
+import { TimelineSection } from './sections/Timeline/TimelineSection';
+import { PeopleSection } from './sections/People/PeopleSection';
+import { DeveloperSection } from './sections/DeveloperJourney/DeveloperSection';
+import { EducationCareerSection } from './sections/EducationCareer/EducationCareerSection';
+import { TimeCapsuleSection } from './sections/TimeCapsule/TimeCapsuleSection';
+import { FinalSection } from './sections/FinalChapter/FinalSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const DocumentaryExperience: React.FC = () => {
-  const [activeChapter, setActiveChapter] = useState<ChapterId>('opening');
+const TimeCapsuleExperience: React.FC = () => {
+  const [activeChapter, setActiveChapter] = useState<ChapterId>('intro');
   const lenisRef = useRef<Lenis | null>(null);
   const reducedMotion = useReducedMotion();
   const { switchTrack } = useAudio();
@@ -71,7 +71,7 @@ const DocumentaryExperience: React.FC = () => {
           }
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.38 }
     );
 
     sections.forEach((s) => observer.observe(s));
@@ -95,14 +95,17 @@ const DocumentaryExperience: React.FC = () => {
       <AudioController />
 
       <main>
-        <OpeningSection onStartJourney={() => scrollToChapter('beginning')} />
-        <BeginningSection />
-        <LeadershipSection />
-        <DeveloperJourneySection />
-        <AchievementsSection />
-        <ProfessionalChapterSection />
-        <EducationSection />
-        <FinalLetterSection />
+        <IntroSection onEnterExperience={() => scrollToChapter('world')} />
+        <WorldSection onNavigateChapter={scrollToChapter} />
+        <TimelineSection />
+        <PeopleSection />
+        <DeveloperSection />
+        <EducationCareerSection />
+        <TimeCapsuleSection />
+        <FinalSection
+          onReplay={() => scrollToChapter('intro')}
+          onExploreProjects={() => scrollToChapter('developer')}
+        />
       </main>
     </div>
   );
@@ -111,7 +114,7 @@ const DocumentaryExperience: React.FC = () => {
 export function App() {
   return (
     <AudioProvider>
-      <DocumentaryExperience />
+      <TimeCapsuleExperience />
     </AudioProvider>
   );
 }

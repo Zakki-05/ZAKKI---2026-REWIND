@@ -3,63 +3,58 @@ import type { ProjectCaseStudy } from '../types';
 export const PROFILE_LINKS = {
   portfolio: 'https://zakkiverse05.vercel.app/',
   github: 'https://github.com/Zakki-05',
+  linkedin: 'https://www.linkedin.com/',
 };
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'workpulse',
     title: 'WorkPulse',
-    category: 'Workforce Operations',
-    role: 'Full-Stack Development',
-    overview:
-      'Designed and built to bring structure and clarity to daily team operations and tracking.',
-    stack: ['React', 'TypeScript', 'Python'],
+    category: 'Workforce Platform',
+    description:
+      'Workforce management and attendance platform engineered for structured daily tracking.',
+    stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
   },
   {
     id: 'nexora-workforce',
     title: 'Nexora Workforce',
     category: 'Workforce System',
-    role: 'Backend & Frontend Engineering',
-    overview:
-      'A structured workforce management application built with relational data modeling and clean UI workflows.',
-    stack: ['React', 'Django', 'PostgreSQL'],
+    description:
+      'Workforce management system designed to organize team operations cleanly.',
+    stack: ['React', 'Python', 'PostgreSQL'],
   },
   {
     id: 'jobflow',
     title: 'JobFlow',
-    category: 'Career Workflow',
-    role: 'Creator & Developer',
-    overview:
-      'A deployed web application focused on organizing job search pipelines and application milestones.',
+    category: 'Application Tracker',
+    description:
+      'Job application management platform built to keep career opportunities organized.',
     stack: ['React', 'TypeScript', 'FastAPI'],
     liveUrl: 'https://jobflow-zakki-05.vercel.app/',
   },
   {
     id: 'splitease',
     title: 'SplitEase',
-    category: 'Shared Expenses',
-    role: 'Frontend & Logic Design',
-    overview:
-      'An intuitive utility for splitting group expenses transparently without friction.',
-    stack: ['JavaScript', 'React', 'PostgreSQL'],
+    category: 'Utility Application',
+    description:
+      'Expense splitting application powered by a FastAPI backend for clear shared calculations.',
+    stack: ['React', 'TypeScript', 'FastAPI'],
   },
   {
     id: 'pernambut-hub',
     title: 'Pernambut Hub',
-    category: 'Community Portal',
-    role: 'Full-Stack Developer',
-    overview:
-      'A live community web platform built and deployed to connect local information in one accessible place.',
+    category: 'Community Platform',
+    description:
+      'Local community platform created to connect regional information in one place.',
     stack: ['Python', 'Django', 'PostgreSQL'],
     liveUrl: 'https://pernambut-hub.onrender.com/',
   },
   {
     id: 'personal-portfolio',
-    title: 'Personal Portfolio',
-    category: 'Developer Home',
-    role: 'Design & Engineering',
-    overview:
-      'My primary developer portfolio showcasing ongoing work, technical stack, and public repositories.',
+    title: 'Personal Developer Portfolio',
+    category: 'Developer Identity',
+    description:
+      'My personal developer portfolio showcasing projects, skills, and engineering work.',
     stack: ['React', 'TypeScript', 'Tailwind CSS'],
     liveUrl: 'https://zakkiverse05.vercel.app/',
     githubUrl: 'https://github.com/Zakki-05',

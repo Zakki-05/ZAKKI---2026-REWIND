@@ -1,12 +1,12 @@
 export type ChapterId =
-  | 'opening'
-  | 'beginning'
-  | 'leadership'
+  | 'intro'
+  | 'world'
+  | 'timeline'
+  | 'people'
   | 'developer'
-  | 'achievements'
-  | 'professional'
-  | 'education'
-  | 'final-letter';
+  | 'education-career'
+  | 'capsule'
+  | 'final';
 
 export interface ChapterMeta {
   id: ChapterId;
@@ -15,11 +15,21 @@ export interface ChapterMeta {
   musicTrack: 'main' | 'piano';
 }
 
+export interface TimelineEntry {
+  id: string;
+  date: string;
+  title: string;
+  subtitle: string;
+  category: 'College Events' | 'Education' | 'Career' | 'Projects';
+  details: string;
+}
+
 export interface LeadershipEvent {
   id: 'icbuzz-26' | 'ignite-2k26' | 'dream-it-26';
   title: string;
   date: string;
   role: string;
+  reflection: string;
   visualCaption: string;
   visualType: 'stage' | 'decor';
 }
@@ -28,24 +38,27 @@ export interface ProjectCaseStudy {
   id: string;
   title: string;
   category: string;
-  role: string;
-  overview: string;
+  description: string;
   stack: string[];
   liveUrl?: string;
   githubUrl?: string;
 }
 
-export interface AchievementItem {
-  id: string;
-  year: '2025' | '2026';
-  title: string;
-  context: string;
-}
+export type MemoryCategory =
+  | 'All Memories'
+  | 'Education'
+  | 'College Events'
+  | 'Career'
+  | 'Projects'
+  | 'Personal Milestones';
 
-export interface EducationItem {
+export interface TimeCapsuleMemory {
   id: string;
-  degree: string;
-  institution: string;
-  period: string;
-  note: string;
+  date: string;
+  title: string;
+  description: string;
+  image: string;
+  imageNote: string;
+  category: Exclude<MemoryCategory, 'All Memories'>;
+  externalUrl?: string;
 }
